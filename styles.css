@@ -69,10 +69,7 @@ button { background: none; border: 0; cursor: pointer; }
 
 /* ============ HERO / WELCOME ============ */
 .hero { min-height: 100vh; max-width: 1000px; margin: 0 auto; padding: 140px 28px 60px; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; position: relative; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; color: var(--muted); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0,0,0,.6); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #2ed47a; box-shadow: 0 0 10px #2ed47a; animation: pulse 2s infinite; }
-@keyframes pulse { 50% { opacity: .35; } }
-.name { font-family: var(--display); font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem); line-height: .95; letter-spacing: -.045em; margin: 26px 0 10px; }
+.name { font-family: var(--display); font-weight: 700; font-size: clamp(3.4rem, 11vw, 8.4rem); line-height: .95; letter-spacing: -.045em; margin: 0 0 10px; }
 .name .ch { display: inline-block; animation: drop .9s var(--ease) both; }
 @keyframes drop { from { opacity: 0; transform: translateY(40px) rotate(6deg); } }
 .name .last { color: var(--accent); }
@@ -81,15 +78,8 @@ button { background: none; border: 0; cursor: pointer; }
 .caret { color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 2px; }
 @keyframes blink { 50% { opacity: 0; } }
 
-.badges { display: flex; gap: 26px; margin: 34px 0 30px; }
-.badge { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
-.badge svg { width: 64px; height: 64px; padding: 18px; border-radius: 50%; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; background: #0c0c0c; border: 1px solid var(--line2); transition: transform .4s var(--ease), border-color .3s; animation: float 6s ease-in-out infinite; }
-.badge:nth-child(2) svg { animation-delay: -2s; }
-.badge:nth-child(3) svg { animation-delay: -4s; }
-.badge:hover svg { border-color: var(--accent); transform: translateY(-4px) rotate(-6deg); }
-@keyframes float { 50% { transform: translateY(-6px); } }
 
-.cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.cta { display: flex; gap: 12px; margin: 34px 0 30px; flex-wrap: wrap; justify-content: center; }
 
 .stats { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 1px solid var(--line); }
 .stat { padding: 22px 12px 0; }
@@ -330,7 +320,6 @@ button { background: none; border: 0; cursor: pointer; }
   .grid, .skills, .writing, .comps, .lead, .row2, .facts { grid-template-columns: 1fr; }
   .lcard:first-child { grid-column: auto; }
   .gallery { grid-template-columns: 1fr 1fr; }
-  .badges { gap: 16px; }
   .foot { flex-direction: column; gap: 8px; }
   .hero { padding-top: 120px; }
 }

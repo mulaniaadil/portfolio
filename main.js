@@ -24,11 +24,10 @@
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>'
   };
   const icon = (k, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ""}</svg>`;
-  const platIcon = { Substack: "pen", Medium: "book", LinkedIn: "linkedin" };
+  const platIcon = { Medium: "book", LinkedIn: "linkedin" };
 
   /* ---------------- WELCOME ---------------- */
   function renderHero() {
-    $("#eyebrow").textContent = PROFILE.eyebrow;
     const [first, ...rest] = PROFILE.name.split(" ");
     let i = 0;
     const word = (w, cls) => `<span class="${cls}">${[...w].map((c) => `<span class="ch" style="animation-delay:${(i++) * 45}ms">${esc(c)}</span>`).join("")}</span>`;

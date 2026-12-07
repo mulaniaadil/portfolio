@@ -5,15 +5,14 @@
 
 const PROFILE = {
   name: "Aadil Mulani",
-  eyebrow: "IIT Kharagpur · Dual Degree '28",
   taglines: [
     "I build products — and the AI inside them.",
     "From messy data to shipped decisions.",
     "Engineer by degree. Product thinker by obsession."
   ],
-  resume: "assets/resume/Aadil_Mulani_Resume.pdf", // TODO: drop your PDF here
+  resume: "assets/resume/Aadil_Mulani_Resume.pdf",
   email: "aadilmulanihere@gmail.com",
-  formspreeId: "YOUR_FORM_ID" // TODO: paste your Formspree form ID (from formspree.io)
+  formspreeId: "mpprwwbp"
 };
 
 const STATS = [
@@ -359,12 +358,13 @@ const CERTS = [
 ];
 
 /* ---------------- BEYOND WORK ---------------- */
-/* TODO: replace the "#" links and titles with your real posts */
 const WRITING = [
-  { platform: "Substack", title: "TODO: Your Substack title", blurb: "Essays on products, systems and the internet.", href: "#" },
-  { platform: "Medium", title: "TODO: Your Medium article", blurb: "Longer write-ups and deep dives.", href: "#" },
-  { platform: "LinkedIn", title: "TODO: Featured LinkedIn post", blurb: "Short takes from building and campus life.", href: "#" },
-  { platform: "LinkedIn", title: "TODO: Featured LinkedIn post", blurb: "Short takes from building and campus life.", href: "#" }
+  { platform: "Medium", title: "The Most Underrated Idea in Product Thinking", blurb: "The gap between building something useful and building something people come back to without thinking.", href: "https://medium.com/@mulaniaadil/the-most-underrated-idea-in-product-thinking-b098197108a1" },
+  { platform: "Medium", title: "How to Catch Time Again", blurb: "Forty-five childhood photos, a cousin with VCR tapes, and what we lose when we stop recording.", href: "https://medium.com/@mulaniaadil/how-to-catch-time-again-aa7fd7c8a5ff" },
+  { platform: "Medium", title: "A friend of mine told me they were struggling", blurb: "On not knowing what to say, and learning to show up anyway.", href: "https://medium.com/@mulaniaadil/a-friend-of-mine-told-me-they-were-struggling-9b7367f6db4e" },
+  { platform: "Medium", title: "More on Medium", blurb: "Everything I've written, in one place.", href: "https://medium.com/@mulaniaadil" }
+  // TODO: add LinkedIn posts here, e.g.
+  // { platform: "LinkedIn", title: "...", blurb: "...", href: "https://..." },
 ];
 
 const ART = {
@@ -382,7 +382,6 @@ const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aadilmulani", icon: "linkedin" },
   { label: "GitHub", href: "https://github.com/mulaniaadil", icon: "github" },
   { label: "Topmate", href: "https://topmate.io/mulaniaadil/", icon: "calendar" },
-  { label: "Substack", href: "#", icon: "pen" }, // TODO
-  { label: "Medium", href: "#", icon: "book" }, // TODO
+  { label: "Medium", href: "https://medium.com/@mulaniaadil", icon: "book" },
   { label: "Instagram", href: "https://www.instagram.com/stellaaaartt/", icon: "instagram" }
 ];
