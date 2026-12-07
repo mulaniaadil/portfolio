@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aadil Mulani — Portfolio</title>
+  <meta name="description" content="Aadil Mulani — IIT Kharagpur. Products, AI builds, teardowns, internships and competitions." />
+  <meta property="og:title" content="Aadil Mulani — Portfolio" />
+  <meta property="og:description" content="I build products — and the AI inside them. IIT Kharagpur." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23000'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23fff'>AM</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#home" class="logo" aria-label="Home">AM<span>.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#teardowns">Teardowns</a>
+      <a href="#internships">Internships</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#skills">Skills</a>
+      <a href="#beyond">Beyond</a>
+    </nav>
+    <a href="#connect" class="btn btn-small">Let's connect</a>
+  </header>
+
+  <!-- SIDE DOTS -->
+  <nav class="dots" id="dots" aria-label="Sections"></nav>
+
+  <main>
+    <!-- 01 WELCOME -->
+    <section class="hero" id="home" data-label="Welcome">
+      <p class="eyebrow mono"><span class="dot"></span><span id="eyebrow"></span></p>
+      <h1 class="name" id="name"></h1>
+      <p class="welcome">Welcome to my portfolio</p>
+      <p class="tagline"><span id="tagline"></span><span class="caret">▍</span></p>
+
+      <div class="badges" aria-hidden="true">
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Think</span></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Build</span></div>
+        <div class="badge"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 4 3 5-7"/></svg><span>Measure</span></div>
+      </div>
+
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">View my work <span aria-hidden="true">↓</span></a>
+        <a id="resumeBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Download resume</a>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- 02 ABOUT -->
+    <section class="section about" id="about" data-label="About me">
+      <div class="section-head center">
+        <p class="kicker mono">About me</p>
+        <h2>The human behind the work</h2>
+      </div>
+      <div class="about-grid">
+        <div class="portrait reveal" aria-hidden="true">
+          <div class="ring r1"></div>
+          <div class="ring r2"><i></i></div>
+          <div class="ring r3"><i></i><i></i></div>
+          <div class="photo">
+            <img src="assets/photo.jpg" alt="" onerror="this.remove()" />
+            <span class="monogram">AM</span>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <h3 id="aboutHeading"></h3>
+          <div id="aboutParas"></div>
+          <blockquote class="quote" id="aboutQuote"></blockquote>
+          <div class="traits" id="traits"></div>
+          <p class="edu mono" id="edu"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PROJECTS -->
+    <section class="section" id="projects" data-label="Projects">
+      <div class="section-head">
+        <p class="kicker mono">Projects</p>
+        <h2>Things I've built</h2>
+      </div>
+      <div class="featured" id="featured"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- 04 TEARDOWNS -->
+    <section class="section" id="teardowns" data-label="Teardowns">
+      <div class="section-head">
+        <p class="kicker mono">Product teardowns</p>
+        <h2>Taking products apart</h2>
+        <p class="lede">How I read a product: who it's for, where it leaks, and what I'd build next.</p>
+      </div>
+      <div class="teardowns" id="teardownList"></div>
+    </section>
+
+    <!-- 05 INTERNSHIPS -->
+    <section class="section" id="internships" data-label="Internships">
+      <div class="section-head">
+        <p class="kicker mono">Internships</p>
+        <h2>Where I learned on the job</h2>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 06 EXPERIENCES -->
+    <section class="section" id="experience" data-label="Experiences">
+      <div class="section-head">
+        <p class="kicker mono">Experiences</p>
+        <h2>Leading on campus and beyond</h2>
+      </div>
+      <div class="lead" id="lead"></div>
+    </section>
+
+    <!-- 07 COMPETITIONS -->
+    <section class="section" id="competitions" data-label="Competitions">
+      <div class="section-head">
+        <p class="kicker mono">Competitions</p>
+        <h2>Wins, podiums and case studies</h2>
+      </div>
+      <div class="comps" id="comps"></div>
+    </section>
+
+    <!-- 08 SKILLS -->
+    <section class="section" id="skills" data-label="Skills">
+      <div class="section-head">
+        <p class="kicker mono">Skills</p>
+        <h2>What I work with</h2>
+      </div>
+      <div class="skills" id="skillGrid"></div>
+      <h3 class="sub mono">Certifications</h3>
+      <ul class="certs" id="certs"></ul>
+    </section>
+
+    <!-- 09 BEYOND -->
+    <section class="section" id="beyond" data-label="Beyond work">
+      <div class="section-head">
+        <p class="kicker mono">Beyond work</p>
+        <h2>Words and paint</h2>
+      </div>
+      <h3 class="sub mono">Writing</h3>
+      <div class="writing" id="writing"></div>
+      <h3 class="sub mono">Painting</h3>
+      <div class="art" id="art"></div>
+    </section>
+
+    <!-- 10 CONNECT -->
+    <section class="section connect" id="connect" data-label="Let's connect">
+      <div class="section-head center">
+        <p class="kicker mono">Let's connect</p>
+        <h2 class="big">Got an idea, a role, or a question?</h2>
+        <p class="lede">Send me a message. It goes straight to my inbox.</p>
+      </div>
+
+      <div class="connect-grid">
+        <form class="form" id="contactForm" novalidate>
+          <div class="row2">
+            <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Priya Sharma" required /></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" placeholder="priya@company.com" required /></label>
+          </div>
+          <label>What's it about?
+            <select name="topic">
+              <option>Internship / job opportunity</option>
+              <option>Collaboration on a project</option>
+              <option>Feedback on my work</option>
+              <option>Just saying hi</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="5" placeholder="Hi Aadil, I came across your work on…" required></textarea></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-foot">
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary" id="sendBtn">Send message <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+
+        <aside class="contact-card">
+          <h3>Contact info</h3>
+          <button class="email" id="copyEmail" type="button">
+            <span class="mono" id="emailText"></span>
+            <span class="copy-tag mono" id="copyTag">copy</span>
+          </button>
+          <p class="muted small-p">IIT Kharagpur · Mumbai. I usually reply within a day.</p>
+          <h3 class="mt">Socials</h3>
+          <div class="socials" id="socials"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Aadil Mulani</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <!-- CASE STUDY MODAL -->
+  <dialog class="modal" id="modal" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="Close">✕</button>
+    <div id="mBody"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
