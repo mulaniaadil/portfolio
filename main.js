@@ -33,9 +33,6 @@
     const word = (w, cls) => `<span class="${cls}">${[...w].map((c) => `<span class="ch" style="animation-delay:${(i++) * 45}ms">${esc(c)}</span>`).join("")}</span>`;
     $("#name").innerHTML = word(first, "first") + " " + word(rest.join(" "), "last");
     $("#resumeBtn").href = PROFILE.resume;
-    $("#stats").innerHTML = STATS.map((s) =>
-      `<div class="stat"><b data-n="${s.n}" data-p="${esc(s.prefix || "")}" data-s="${esc(s.suffix || "")}">${esc((s.prefix || "") + "0" + (s.suffix || ""))}</b><span>${esc(s.label)}</span></div>`
-    ).join("");
     typer(PROFILE.taglines);
   }
 
@@ -55,17 +52,6 @@
         setTimeout(tick, 18);
       }
     })();
-  }
-
-  function countUp(el) {
-    const n = +el.dataset.n, p = el.dataset.p, s = el.dataset.s;
-    if (reduced) { el.textContent = p + n + s; return; }
-    const t0 = performance.now(), dur = 1300;
-    (function f(t) {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = p + Math.round(n * e).toLocaleString("en-IN") + s;
-      if (k < 1) requestAnimationFrame(f);
-    })(t0);
   }
 
   /* ---------------- ABOUT ---------------- */
@@ -291,12 +277,9 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (!en.isIntersecting) return;
       en.target.classList.add("in");
-      $$("b[data-n]", en.target).forEach(countUp);
       io.unobserve(en.target);
     }), { threshold: 0.12 });
     $$(".reveal").forEach((el) => io.observe(el));
-    const stats = $("#stats"); stats.classList.add("reveal", "in");
-    new IntersectionObserver((es, o) => es.forEach((en) => { if (en.isIntersecting) { $$("b[data-n]", stats).forEach(countUp); o.disconnect(); } })).observe(stats);
 
     const onScroll = () => {
       const y = scrollY + innerHeight * 0.35;
@@ -304,6 +287,7 @@
       sections.forEach((s) => { if (s.offsetTop <= y) cur = s.id; });
       $$("#dots a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
       $$("#navLinks a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+      $("#nav").classList.toggle("scrolled", scrollY > 40);
       const max = document.documentElement.scrollHeight - innerHeight;
       $("#progress").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
     };

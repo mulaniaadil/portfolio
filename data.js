@@ -15,13 +15,6 @@ const PROFILE = {
   formspreeId: "mpprwwbp"
 };
 
-const STATS = [
-  { n: 6, label: "startup internships" },
-  { n: 15, suffix: "+", label: "projects & case studies" },
-  { n: 1, prefix: "#", label: "National winner, Airothon '25" },
-  { n: 4, prefix: "₹", suffix: "L+", label: "raised for TEDxIITKharagpur" }
-];
-
 const ABOUT = {
   heading: "A builder who cares about the why before the how",
   paras: [

@@ -19,18 +19,15 @@
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- NAV -->
-  <header class="nav">
-    <a href="#home" class="logo" aria-label="Home">AM<span>.</span></a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#about">About</a>
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">Aadil Mulani</a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#about">About Me</a>
       <a href="#projects">Projects</a>
-      <a href="#teardowns">Teardowns</a>
-      <a href="#internships">Internships</a>
-      <a href="#competitions">Competitions</a>
-      <a href="#skills">Skills</a>
+      <a href="#internships">Experience</a>
       <a href="#beyond">Beyond</a>
+      <a href="#connect">Contact</a>
     </nav>
-    <a href="#connect" class="btn btn-small">Let's connect</a>
   </header>
 
   <!-- SIDE DOTS -->
@@ -39,16 +36,22 @@
   <main>
     <!-- 01 WELCOME -->
     <section class="hero" id="home" data-label="Welcome">
-      <h1 class="name" id="name"></h1>
-      <p class="welcome">Welcome to my portfolio</p>
-      <p class="tagline"><span id="tagline"></span><span class="caret">▍</span></p>
+      <div class="hero-glow" aria-hidden="true"><i class="halo"></i></div>
+      <figure class="hero-photo">
+        <img src="assets/hero-cutout.webp" alt="Aadil Mulani speaking on stage" fetchpriority="high" />
+      </figure>
 
-      <div class="cta">
-        <a href="#projects" class="btn btn-primary">View my work <span aria-hidden="true">↓</span></a>
-        <a id="resumeBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener">Download resume</a>
+      <div class="hero-left">
+        <p class="hey">Hey, I'm</p>
+        <h1 class="name" id="name"></h1>
+        <p class="tagline"><span id="tagline"></span><span class="caret">▍</span></p>
+        <div class="cta">
+          <a href="#projects" class="btn btn-primary">View my work <span aria-hidden="true">↓</span></a>
+          <a id="resumeBtn" href="#" class="btn btn-ghost" target="_blank" rel="noopener">View resume</a>
+        </div>
       </div>
 
-      <div class="stats" id="stats"></div>
+      <p class="hero-right">Think in products.<br /><span>Build with AI.</span></p>
     </section>
 
     <!-- 02 ABOUT -->
