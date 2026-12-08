@@ -32,7 +32,15 @@
     let i = 0;
     const word = (w, cls) => `<span class="${cls}">${[...w].map((c) => `<span class="ch" style="animation-delay:${(i++) * 45}ms">${esc(c)}</span>`).join("")}</span>`;
     $("#name").innerHTML = word(first, "first") + " " + word(rest.join(" "), "last");
-    $("#resumeBtn").href = PROFILE.resume;
+    const rb = $("#resumeBtn");
+    rb.href = PROFILE.resume;
+    // Open the resume in its own window; if popups are blocked, the link still opens a new tab.
+    rb.addEventListener("click", (e) => {
+      const w = Math.min(960, screen.availWidth - 40), h = screen.availHeight - 60;
+      const left = Math.round((screen.availWidth - w) / 2);
+      const win = window.open(rb.href, "aadil-resume", `popup=yes,width=${w},height=${h},left=${left},top=20`);
+      if (win) { e.preventDefault(); win.focus(); }
+    });
     typer(PROFILE.taglines);
   }
 
@@ -118,14 +126,14 @@
   function renderTeardowns() {
     $("#teardownList").innerHTML = TEARDOWNS.map((t) => `
       <article class="td reveal" ${t.study ? `data-open="${t.id}" tabindex="0"` : ""}>
+        ${t.images && t.images.length ? `<div class="td-cover"><img src="${esc(t.images[0])}" alt="" loading="lazy" /><span class="mono">${t.images.length} ${t.images.length > 1 ? "slides" : "slide"}</span></div>` : ""}
         <div class="td-head"><span class="kind">${esc(t.kind)}</span><span class="when">${esc(t.when)}</span></div>
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.blurb)}</p>
         <div class="facts">${t.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>
         <div class="tags">${t.covers.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
         ${linksHtml(t, true)}
-      </article>`).join("") +
-      `<div class="td-soon reveal"><span class="kind">Up next</span><b>More teardowns in progress</b><p>I'm writing up the next few. Check back soon.</p></div>`;
+      </article>`).join("");
   }
 
   /* ---------------- INTERNSHIPS / EXPERIENCE / COMPETITIONS ---------------- */
@@ -154,6 +162,8 @@
         <h3>${esc(c.title)}</h3>
         <div class="org">${esc(c.org)}</div>
         <p>${esc(c.text)}</p>
+        ${c.images && c.images.length ? `<div class="td-cover comp-cover"><img src="${esc(c.images[0])}" alt="" loading="lazy" /><span class="mono">${c.images.length} slides</span></div>` : ""}
+        ${c.study ? `<button class="btn btn-ghost comp-open" data-open="${esc(c.id)}">Read case study →</button>` : ""}
       </article>`).join("");
   }
 
@@ -245,7 +255,7 @@
   }
 
   /* ---------------- MODAL ---------------- */
-  const all = Object.fromEntries([...PROJECTS, ...TEARDOWNS].map((p) => [p.id, p]));
+  const all = Object.fromEntries([...PROJECTS, ...TEARDOWNS, ...COMPETITIONS.filter((c) => c.id)].map((p) => [p.id, p]));
   const modal = $("#modal");
   function openStudy(id) {
     const p = all[id];
@@ -253,13 +263,51 @@
     const secs = Object.entries(p.study).map(([h, v]) => `<div class="m-sec"><h4>${esc(h)}</h4><div>${
       Array.isArray(v) ? `<ul>${v.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>${esc(v)}</p>`}</div></div>`).join("");
     const hero = p.headline ? `<div class="m-hero"><b>${esc(p.headline)}</b></div>` : "";
-    $("#mBody").innerHTML = `<span class="kind">${esc(p.kind)} · ${esc(p.when)}</span>
+    $("#mBody").innerHTML = `<span class="kind">${esc([p.kind, p.when].filter(Boolean).join(" · "))}</span>
       <h2 id="mTitle">${esc(p.title)}</h2>${hero}
       <p class="lede">${esc(p.blurb)}</p>
       <div class="tags">${(p.tags || p.covers || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-      ${secs}${linksHtml(p, false)}`;
+      ${gallery(p)}${secs}${linksHtml(p, false)}`;
+    modal.classList.toggle("wide", !!(p.images && p.images.length));
     modal.showModal(); modal.scrollTop = 0;
+    if (p.images && p.images.length) setupGallery(p.images);
   }
+
+  /* slide viewer inside the case study */
+  function gallery(p) {
+    const imgs = p.images || [];
+    if (!imgs.length) return "";
+    const nav = imgs.length > 1;
+    return `<div class="m-gal">
+      <div class="g-stage">
+        <a id="gLink" href="${esc(imgs[0])}" target="_blank" rel="noopener" title="Open full size"><img id="gImg" src="${esc(imgs[0])}" alt="${esc(p.title)} slide 1" /></a>
+        ${nav ? `<button class="g-btn g-prev" id="gPrev" aria-label="Previous slide">‹</button><button class="g-btn g-next" id="gNext" aria-label="Next slide">›</button>` : ""}
+        <span class="g-count mono" id="gCount">${nav ? `1 / ${imgs.length}` : "Click to enlarge"}</span>
+      </div>
+      ${nav ? `<div class="g-thumbs">${imgs.map((s, i) => `<button class="g-th${i ? "" : " on"}" data-i="${i}" aria-label="Slide ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy" /></button>`).join("")}</div>` : ""}
+    </div>`;
+  }
+  let galleryGo = null;
+  function setupGallery(imgs) {
+    let i = 0;
+    const show = (n) => {
+      i = (n + imgs.length) % imgs.length;
+      $("#gImg").src = imgs[i]; $("#gImg").alt = `Slide ${i + 1}`; $("#gLink").href = imgs[i];
+      if (imgs.length > 1) $("#gCount").textContent = `${i + 1} / ${imgs.length}`;
+      $$(".g-th").forEach((b, k) => b.classList.toggle("on", k === i));
+      const th = $$(".g-th")[i]; if (th) th.scrollIntoView({ block: "nearest", inline: "nearest" });
+    };
+    galleryGo = (d) => show(i + d);
+    if (imgs.length < 2) return;
+    $("#gPrev").addEventListener("click", () => show(i - 1));
+    $("#gNext").addEventListener("click", () => show(i + 1));
+    $$(".g-th").forEach((b) => b.addEventListener("click", () => show(+b.dataset.i)));
+  }
+  document.addEventListener("keydown", (e) => {
+    if (!modal.open || !galleryGo || !$("#gImg")) return;
+    if (e.key === "ArrowRight") galleryGo(1);
+    if (e.key === "ArrowLeft") galleryGo(-1);
+  });
   document.addEventListener("click", (e) => {
     if (e.target.closest("a")) return;
     const t = e.target.closest("[data-open]");

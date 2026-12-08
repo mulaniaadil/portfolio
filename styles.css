@@ -43,7 +43,7 @@ button { background: none; border: 0; cursor: pointer; }
 }
 .nav.scrolled { padding-block: 16px; background: linear-gradient(to bottom, rgba(0,0,0,.92), rgba(0,0,0,.55) 70%, transparent); backdrop-filter: blur(6px); }
 .logo { font-family: var(--display); font-weight: 600; font-size: 1.02rem; letter-spacing: -.01em; }
-.nav-links { display: flex; gap: 48px; font-family: var(--display); font-weight: 600; font-size: .92rem; }
+.nav-links { display: flex; gap: clamp(20px, 2.6vw, 40px); font-family: var(--display); font-weight: 600; font-size: .92rem; }
 .nav-links a { position: relative; color: var(--text); opacity: .82; transition: opacity .2s; }
 .nav-links a:hover, .nav-links a.on { opacity: 1; }
 .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -84,10 +84,10 @@ button { background: none; border: 0; cursor: pointer; }
   radial-gradient(55% 60% at 100% 100%, rgba(var(--accent-rgb), .20), transparent 70%); }
 .hero-glow::after { content: ""; position: absolute; inset: auto 0 0 0; height: 30%; background: linear-gradient(to bottom, transparent, var(--bg)); }
 .halo { position: absolute; left: 52%; top: 54%; width: min(520px, 70vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
-  border: 1px solid rgba(var(--gold), .22); box-shadow: 0 0 120px rgba(var(--gold), .10) inset; animation: halo 9s ease-in-out infinite; }
-@keyframes halo { 50% { transform: translate(-50%, -50%) scale(1.04); border-color: rgba(var(--gold), .34); } }
+  background: radial-gradient(circle, rgba(var(--gold), .10) 0%, rgba(var(--gold), .04) 45%, transparent 70%); animation: halo 9s ease-in-out infinite; }
+@keyframes halo { 50% { transform: translate(-50%, -50%) scale(1.06); opacity: .8; } }
 
-.hero-photo { position: absolute; z-index: 0; left: 52%; bottom: 0; height: min(78vh, 740px); transform: translateX(-50%); pointer-events: none;
+.hero-photo { position: absolute; z-index: 0; left: 52%; bottom: 0; height: min(78vh, 740px); transform: translateX(-50%); pointer-events: none; padding: 90px 90px 0; box-sizing: content-box;
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%); mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
   animation: rise 1.2s var(--ease) both .15s; }
 .hero-photo img { height: 100%; width: auto; display: block; filter: contrast(1.05) drop-shadow(0 0 40px rgba(var(--gold), .18)); }
@@ -180,9 +180,13 @@ button { background: none; border: 0; cursor: pointer; }
 .card .links { font-size: .82rem; }
 
 /* ============ TEARDOWNS ============ */
-.teardowns { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+.teardowns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .td { border-radius: 26px; border: 1px solid var(--line); background: var(--card); padding: 32px; display: flex; flex-direction: column; gap: 16px; cursor: pointer; transition: border-color .3s, transform .5s var(--ease); }
 .td:hover { border-color: rgba(var(--accent-rgb), .6); transform: translateY(-4px); }
+.td-cover { position: relative; margin: -32px -32px 4px; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px 26px 0 0; border-bottom: 1px solid var(--line); background: #111; }
+.td-cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s var(--ease); }
+.td:hover .td-cover img { transform: scale(1.03); }
+.td-cover span { position: absolute; right: 14px; bottom: 12px; font-size: .68rem; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.72); border: 1px solid var(--line2); color: var(--text); }
 .td-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .td h3 { font-family: var(--display); font-size: 2rem; font-weight: 600; letter-spacing: -.02em; }
 .td .when { font-family: var(--mono); font-size: .72rem; color: var(--dim); }
@@ -191,8 +195,6 @@ button { background: none; border: 0; cursor: pointer; }
 .facts div { background: var(--card); padding: 16px; }
 .facts b { display: block; font-family: var(--display); font-size: 1.05rem; line-height: 1.2; margin-bottom: 4px; color: var(--accent); }
 .facts span { font-size: .78rem; color: var(--muted); }
-.td-soon { border: 1px dashed var(--line2); border-radius: 26px; padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 10px; color: var(--muted); }
-.td-soon b { font-family: var(--display); font-size: 1.3rem; color: var(--text); }
 
 /* ============ TIMELINE ============ */
 .timeline { list-style: none; position: relative; padding-left: 34px; }
@@ -228,6 +230,9 @@ button { background: none; border: 0; cursor: pointer; }
 .comp h3 { font-family: var(--display); font-size: 1.3rem; margin-top: 16px; line-height: 1.2; }
 .comp .org { font-size: .8rem; color: var(--dim); margin-top: 2px; }
 .comp p { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+.comp .comp-cover { margin: 16px 0 0; border-radius: 12px; border: 1px solid var(--line); }
+.comp:hover .comp-cover img { transform: scale(1.03); }
+.comp .comp-open { margin-top: 16px; font-size: .82rem; padding: 9px 16px; }
 .comp .trophy { position: absolute; right: -10px; top: -10px; width: 90px; height: 90px; opacity: .06; fill: none; stroke: #fff; stroke-width: 1.2; }
 
 /* ============ SKILLS ============ */
@@ -315,6 +320,18 @@ button { background: none; border: 0; cursor: pointer; }
 .m-sec ul { padding-left: 18px; }
 .m-sec li { margin-bottom: 8px; }
 .modal .links { margin-top: 26px; }
+.modal.wide { width: min(1040px, calc(100% - 28px)); }
+.m-gal { margin-top: 24px; }
+.g-stage { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line2); background: #111; }
+.g-stage img { width: 100%; display: block; cursor: zoom-in; }
+.g-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,.7); border: 1px solid var(--line2); font-size: 1.5rem; line-height: 1; color: var(--text); transition: border-color .2s, background .2s; }
+.g-btn:hover { border-color: var(--accent); background: rgba(0,0,0,.9); }
+.g-prev { left: 12px; } .g-next { right: 12px; }
+.g-count { position: absolute; right: 12px; bottom: 12px; font-size: .7rem; padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,.72); border: 1px solid var(--line2); pointer-events: none; }
+.g-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+.g-th { flex: 0 0 auto; width: 104px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .55; transition: opacity .2s, border-color .2s; padding: 0; }
+.g-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-th:hover { opacity: .9; } .g-th.on { opacity: 1; border-color: var(--accent); }
 
 /* ============ REVEAL ============ */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
@@ -343,8 +360,9 @@ button { background: none; border: 0; cursor: pointer; }
   .nav.scrolled { padding-block: 12px; }
   .nav-links { flex-direction: column; align-items: flex-end; gap: 4px; font-size: .8rem; }
   .nav-links a::after { display: none; }
-  .hero { flex-direction: column; justify-content: flex-start; padding: 150px 22px 40px; min-height: auto; text-align: center; }
-  .hero-photo { position: relative; left: auto; transform: none; height: min(46vh, 420px, 86vw); margin: 0 auto -40px; animation: none;
+  .hero { flex-direction: column; justify-content: flex-start; padding: 156px 22px 40px; min-height: auto; text-align: center; }
+  .hero-photo img { filter: contrast(1.05); }
+  .hero-photo { position: relative; left: auto; transform: none; height: min(46vh, 420px, 86vw); padding: 40px 0 0; margin: 0 auto -40px; animation: none;
     -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 96%); mask-image: linear-gradient(to bottom, #000 60%, transparent 96%); }
   .hero-glow::before { top: 30%; left: 50%; }
   .halo { top: 26%; left: 50%; width: min(420px, 86vw); }
