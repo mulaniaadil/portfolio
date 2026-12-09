@@ -118,6 +118,16 @@ const PROJECTS = [
     links: []
   },
   {
+    id: "milp",
+    title: "Supply Chain Inventory Optimisation (MILP)",
+    kind: "Operations research · Lab project",
+    when: "",
+    headline: "The right stock, in the right place",
+    blurb: "A mixed integer linear programming model in MATLAB (intlinprog) that plans inventory replenishment across a multi-echelon supply chain: 1 central warehouse, 2 regional warehouses and 4 retailers over 15 periods. It uses binary variables and Big-M constraints to set (s,S) reorder points, order-up-to levels and shipments, minimising ordering, holding and transport costs together. Along the way I found and fixed indexing errors in the reference paper's formulation.",
+    tags: ["MATLAB", "MILP", "Optimisation", "Supply chain"],
+    links: []
+  },
+  {
     id: "voltlink",
     title: "VoltLink Systems",
     kind: "EV battery intelligence · Business plan",
