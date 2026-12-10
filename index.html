@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aadil Mulani — Portfolio</title>
-  <meta name="description" content="Aadil Mulani — IIT Kharagpur. Products, AI builds, teardowns, internships and competitions." />
-  <meta property="og:title" content="Aadil Mulani — Portfolio" />
-  <meta property="og:description" content="I build products — and the AI inside them. IIT Kharagpur." />
+  <title>Aadil Mulani | Portfolio</title>
+  <meta name="description" content="Aadil Mulani, IIT Kharagpur. Products, AI builds, teardowns, internships and competitions." />
+  <meta property="og:title" content="Aadil Mulani | Portfolio" />
+  <meta property="og:description" content="AI and product enthusiast. Manufacturing Science &amp; Engineering undergrad at IIT Kharagpur." />
   <meta name="theme-color" content="#000000" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23000'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23fff'>AM</text></svg>" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- NAV -->
   <header class="nav" id="nav">
-    <a href="#home" class="logo">Aadil Mulani</a>
+    <a href="#home" class="logo"><img src="assets/logo.png" alt="Aadil Mulani, back to top" /></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#about">About Me</a>
       <a href="#projects">Projects</a>
       <a href="#internships">Internships</a>
       <a href="#competitions">Competitions</a>
       <a href="#experience">Experiences</a>
-      <a href="#beyond">Beyond</a>
+      <a href="#articles">Articles</a>
       <a href="#connect">Contact</a>
     </nav>
   </header>
@@ -53,32 +55,18 @@
         </div>
       </div>
 
-      <p class="hero-right">Think in products.<br /><span>Build with AI.</span></p>
+      <p class="hero-right">Towards Infinity<br /><span>and Beyond</span></p>
     </section>
 
     <!-- 02 ABOUT -->
     <section class="section about" id="about" data-label="About me">
       <div class="section-head center">
-        <p class="kicker mono">About me</p>
-        <h2>The human behind the work</h2>
+        <h2>About <span class="blue">me</span></h2>
       </div>
-      <div class="about-grid">
-        <div class="portrait reveal" aria-hidden="true">
-          <div class="ring r1"></div>
-          <div class="ring r2"><i></i></div>
-          <div class="ring r3"><i></i><i></i></div>
-          <div class="photo">
-            <img src="assets/photo.jpg" alt="" onerror="this.remove()" />
-            <span class="monogram">AM</span>
-          </div>
-        </div>
-        <div class="about-text reveal">
-          <h3 id="aboutHeading"></h3>
-          <div id="aboutParas"></div>
-          <blockquote class="quote" id="aboutQuote"></blockquote>
-          <div class="traits" id="traits"></div>
-          <p class="edu mono" id="edu"></p>
-        </div>
+      <div class="about-text reveal">
+        <div id="aboutParas"></div>
+        <div class="stats" id="stats"></div>
+        <p class="closing" id="aboutClosing"></p>
       </div>
     </section>
 
@@ -105,8 +93,7 @@
     <!-- 05 INTERNSHIPS -->
     <section class="section" id="internships" data-label="Internships">
       <div class="section-head">
-        <p class="kicker mono">Internships</p>
-        <h2>Where I learned on the job</h2>
+        <h2>Internships</h2>
       </div>
       <ol class="timeline" id="timeline"></ol>
     </section>
@@ -114,8 +101,7 @@
     <!-- 06 COMPETITIONS -->
     <section class="section" id="competitions" data-label="Competitions">
       <div class="section-head">
-        <p class="kicker mono">Competitions</p>
-        <h2>Wins, podiums and case studies</h2>
+        <h2>Hackathons and Case comps</h2>
       </div>
       <div class="comps" id="comps"></div>
     </section>
@@ -123,8 +109,7 @@
     <!-- 07 EXPERIENCES -->
     <section class="section" id="experience" data-label="Experiences">
       <div class="section-head">
-        <p class="kicker mono">Experiences</p>
-        <h2>Leading on campus and beyond</h2>
+        <h2>PORs: Positions of Responsibility</h2>
       </div>
       <div class="lead" id="lead"></div>
     </section>
@@ -132,32 +117,25 @@
     <!-- 08 SKILLS -->
     <section class="section" id="skills" data-label="Skills">
       <div class="section-head">
-        <p class="kicker mono">Skills</p>
-        <h2>What I work with</h2>
+        <h2>Skills</h2>
       </div>
       <div class="skills" id="skillGrid"></div>
-      <h3 class="sub mono">Certifications</h3>
-      <ul class="certs" id="certs"></ul>
+      <h3 class="course-head">Coursework</h3>
+      <ul class="courses" id="coursework"></ul>
     </section>
 
-    <!-- 09 BEYOND -->
-    <section class="section" id="beyond" data-label="Beyond work">
+    <!-- 09 ARTICLES -->
+    <section class="section" id="articles" data-label="Articles">
       <div class="section-head">
-        <p class="kicker mono">Beyond work</p>
-        <h2>Words and paint</h2>
+        <h2>Articles</h2>
       </div>
-      <h3 class="sub mono">Writing</h3>
       <div class="writing" id="writing"></div>
-      <h3 class="sub mono">Painting</h3>
-      <div class="art" id="art"></div>
     </section>
 
     <!-- 10 CONNECT -->
     <section class="section connect" id="connect" data-label="Let's connect">
       <div class="section-head center">
-        <p class="kicker mono">Let's connect</p>
-        <h2 class="big">Got an idea, a role, or a question?</h2>
-        <p class="lede">Send me a message. It goes straight to my inbox.</p>
+        <h2 class="big">Let's catch up</h2>
       </div>
 
       <div class="connect-grid">
@@ -188,7 +166,6 @@
             <span class="mono" id="emailText"></span>
             <span class="copy-tag mono" id="copyTag">copy</span>
           </button>
-          <p class="muted small-p">IIT Kharagpur · Mumbai. I usually reply within a day.</p>
           <h3 class="mt">Socials</h3>
           <div class="socials" id="socials"></div>
         </aside>
@@ -196,8 +173,12 @@
     </section>
   </main>
 
+  <figure class="end-quote">
+    <blockquote>One day I'd like to go to the Moon and look at the planet Earth and say, ‘Wow, there's part of my portfolio.’</blockquote>
+  </figure>
+
   <footer class="foot mono">
-    <span>© 2026 Aadil Mulani</span>
+    <span class="made">made with ♡</span>
     <a href="#home">Back to top ↑</a>
   </footer>
 

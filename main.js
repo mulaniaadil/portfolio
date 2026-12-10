@@ -9,7 +9,6 @@
   const P = {
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     chart: '<path d="M3 20h18M6 16l4-5 4 3 5-7"/>',
-    brush: '<path d="M14.5 4.5 19.5 9.5 10 19H5v-5z"/><path d="m12 7 5 5"/>',
     compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
     cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
     code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
@@ -64,11 +63,9 @@
 
   /* ---------------- ABOUT ---------------- */
   function renderAbout() {
-    $("#aboutHeading").textContent = ABOUT.heading;
-    $("#aboutParas").innerHTML = ABOUT.paras.map((p) => `<p>${esc(p)}</p>`).join("");
-    $("#aboutQuote").textContent = "“" + ABOUT.quote + "”";
-    $("#traits").innerHTML = ABOUT.traits.map((t) => `<div class="trait">${icon(t.icon)}<div><b>${esc(t.t)}</b><span>${esc(t.s)}</span></div></div>`).join("");
-    $("#edu").textContent = ABOUT.education;
+    $("#aboutParas").innerHTML = ABOUT.paras.map((p) => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")}</p>`).join("");
+    $("#stats").innerHTML = ABOUT.stats.map((x) => `<div class="stat"><strong>${esc(x.n)}</strong><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div>`).join("");
+    $("#aboutClosing").textContent = ABOUT.closing;
   }
 
   /* ---------------- PROJECTS ---------------- */
@@ -96,23 +93,22 @@
       <article class="feat reveal" ${p.study ? `data-open="${p.id}" tabindex="0"` : ""}>
         <div class="feat-visual">${mesh(i * 13 + 5)}
           <span class="badge-f">Featured</span>
-          <div class="big">${esc(p.headline)}</div>
+          <h3 class="big">${esc(p.title)}</h3>
         </div>
         <div class="feat-body">
-          <span class="kind">${esc(p.kind)}</span>
-          <h3>${esc(p.title)}</h3>
+          <h4 class="sub2">${esc(p.kind)}</h4>
           <p>${esc(p.blurb)}</p>
-          <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <p class="note">${esc(p.tags.join(" · "))}</p>
           ${linksHtml(p, true)}
         </div>
       </article>`).join("");
     $("#grid").innerHTML = rest.map((p) => `
       <article class="card reveal">
-        <div class="top"><span class="metric">${esc(p.headline)}</span><span class="when">${esc(p.when)}</span></div>
+        ${p.when ? `<span class="when">${esc(p.when)}</span>` : ""}
         <h3>${esc(p.title)}</h3>
-        <span class="k">${esc(p.kind)}</span>
+        <h4 class="sub2">${esc(p.kind)}</h4>
         <p>${esc(p.blurb)}</p>
-        <div class="tags">${p.tags.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <p class="note">${esc(p.tags.join(" · "))}</p>
         ${linksHtml(p, true)}
       </article>`).join("");
     $$(".card").forEach((card) => card.addEventListener("pointermove", (e) => {
@@ -127,11 +123,12 @@
     $("#teardownList").innerHTML = TEARDOWNS.map((t) => `
       <article class="td reveal" ${t.study ? `data-open="${t.id}" tabindex="0"` : ""}>
         ${t.images && t.images.length ? `<div class="td-cover"><img src="${esc(t.images[0])}" alt="" loading="lazy" /><span class="mono">${t.images.length} ${t.images.length > 1 ? "slides" : "slide"}</span></div>` : ""}
-        <div class="td-head"><span class="kind">${esc(t.kind)}</span><span class="when">${esc(t.when)}</span></div>
-        <h3>${esc(t.title)}</h3>
+        <span class="when">${esc(t.when)}</span>
+        <div><h3>${esc(t.title)}</h3>
+        <h4 class="sub2">${esc(t.kind)}</h4></div>
         <p>${esc(t.blurb)}</p>
         <div class="facts">${t.facts.map((f) => `<div><b>${esc(f.v)}</b><span>${esc(f.l)}</span></div>`).join("")}</div>
-        <div class="tags">${t.covers.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+        <p class="note">${esc(t.tags.join(" · "))}</p>
         ${linksHtml(t, true)}
       </article>`).join("");
   }
@@ -149,8 +146,8 @@
     $("#lead").innerHTML = EXPERIENCES.map((l) => `
       <article class="lcard reveal">
         <span class="when">${esc(l.when)}</span>
-        <div class="big">${esc(l.headline)}</div>
-        <h3>${esc(l.org)}</h3><div class="role">${esc(l.role)}</div>
+        <h3>${esc(l.org)}</h3>
+        <h4 class="sub2">${esc(l.role)}</h4>
         <p>${esc(l.text)}</p>
       </article>`).join("");
   }
@@ -159,8 +156,9 @@
       <article class="comp t${c.tier} reveal">
         ${icon("trophy", "trophy")}
         <span class="rank">${c.tier === 1 ? "★ " : ""}${esc(c.rank)}</span>
-        <h3>${esc(c.title)}</h3>
-        <div class="org">${esc(c.org)}</div>
+        <h3>${esc(c.comp)}</h3>
+        <h4 class="sub2">${esc(c.title)}</h4>
+        <div class="org">${esc(c.team)}</div>
         <p>${esc(c.text)}</p>
         ${c.images && c.images.length ? `<div class="td-cover comp-cover"><img src="${esc(c.images[0])}" alt="" loading="lazy" /><span class="mono">${c.images.length} slides</span></div>` : ""}
         ${c.study ? `<button class="btn btn-ghost comp-open" data-open="${esc(c.id)}">Read case study →</button>` : ""}
@@ -171,32 +169,21 @@
   function renderSkills() {
     $("#skillGrid").innerHTML = SKILLS.map((g) => `
       <div class="sgroup reveal"><h4>${icon(g.icon)}${esc(g.group)}</h4>
-      <div>${g.items.map((i) => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
-    $("#certs").innerHTML = CERTS.map((c) => `<li>${esc(c)}</li>`).join("");
+      <ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+    $("#coursework").innerHTML = COURSEWORK.map((c) => `<li>${esc(c)}</li>`).join("");
   }
 
-  /* ---------------- BEYOND ---------------- */
-  function renderBeyond() {
+  /* ---------------- ARTICLES ---------------- */
+  function renderArticles() {
     $("#writing").innerHTML = WRITING.map((w) => {
       const todo = isTodo(w.href);
-      return `<a class="wcard reveal ${todo ? "todo" : ""}" href="${todo ? "#beyond" : esc(w.href)}" ${todo ? "" : 'target="_blank" rel="noopener"'}>
+      return `<a class="wcard reveal ${todo ? "todo" : ""}" href="${todo ? "#articles" : esc(w.href)}" ${todo ? "" : 'target="_blank" rel="noopener"'}>
         <span class="plat">${icon(platIcon[w.platform] || "pen")}${esc(w.platform)}</span>
         <h4>${esc(w.title)}</h4>
         <p>${esc(w.blurb)}</p>
         <span class="go">${todo ? "Coming soon" : "Read →"}</span>
       </a>`;
     }).join("");
-
-    const imgs = ART.images.length
-      ? ART.images.map((im) => `<a href="${isTodo(ART.href) ? "#beyond" : esc(ART.href)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.alt || "Painting")}" loading="lazy" /></a>`).join("")
-      : Array.from({ length: 6 }, (_, i) => `<div class="ph">artwork ${i + 1}</div>`).join("");
-    $("#art").innerHTML = `
-      <div class="art-intro reveal">
-        <h4>${icon("brush")}On canvas</h4>
-        <p>${esc(ART.note)}</p>
-        <a class="btn btn-ghost" href="${isTodo(ART.href) ? "#beyond" : esc(ART.href)}" ${isTodo(ART.href) ? "" : 'target="_blank" rel="noopener"'}>${icon("instagram", "ig")} ${esc(ART.handle)} ↗</a>
-      </div>
-      <div class="gallery reveal">${imgs}</div>`;
   }
 
   /* ---------------- CONNECT ---------------- */
@@ -236,8 +223,8 @@
 
       // Not connected to Formspree yet → fall back to the visitor's email app
       if (!PROFILE.formspreeId || PROFILE.formspreeId === "YOUR_FORM_ID") {
-        const subject = encodeURIComponent(`${data.get("topic")} — from ${name}`);
-        const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
+        const subject = encodeURIComponent(`${data.get("topic")} from ${name}`);
+        const body = encodeURIComponent(`${msg}\n\n${name} (${email})`);
         location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
         return setStatus("Opening your email app…");
       }
@@ -266,7 +253,7 @@
     $("#mBody").innerHTML = `<span class="kind">${esc([p.kind, p.when].filter(Boolean).join(" · "))}</span>
       <h2 id="mTitle">${esc(p.title)}</h2>${hero}
       <p class="lede">${esc(p.blurb)}</p>
-      <div class="tags">${(p.tags || p.covers || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <p class="note">${esc(p.tags.join(" · "))}</p>
       ${gallery(p)}${secs}${linksHtml(p, false)}`;
     modal.classList.toggle("wide", !!(p.images && p.images.length));
     modal.showModal(); modal.scrollTop = 0;
@@ -382,8 +369,19 @@
     size(); frame();
   })();
 
+  /* ---------------- CURSOR GLOW ---------------- */
+  (() => {
+    const g = $("#cursorGlow");
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      g.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      g.classList.add("on");
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => g.classList.remove("on"));
+  })();
+
   /* ---------------- INIT ---------------- */
   renderHero(); renderAbout(); renderProjects(); renderTeardowns(); renderTimeline();
-  renderExperiences(); renderComps(); renderSkills(); renderBeyond(); renderConnect();
+  renderExperiences(); renderComps(); renderSkills(); renderArticles(); renderConnect();
   setupScroll();
 })();

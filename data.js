@@ -6,9 +6,8 @@
 const PROFILE = {
   name: "Aadil Mulani",
   taglines: [
-    "I build products — and the AI inside them.",
-    "From messy data to shipped decisions.",
-    "Engineer by degree. Product thinker by obsession."
+    "a Manufacturing Science & Engineering undergrad at IIT Kharagpur",
+    "AI and product enthusiast"
   ],
   resume: "assets/resume/Aadil_Mulani_Resume.pdf",
   email: "aadilmulanihere@gmail.com",
@@ -16,19 +15,23 @@ const PROFILE = {
 };
 
 const ABOUT = {
-  heading: "A builder who cares about the why before the how",
+  // **double stars** = bold, *single stars* = italic
   paras: [
-    "I'm a 4th-year dual-degree student at IIT Kharagpur, studying Manufacturing Science & Engineering with an M.Tech in Industrial Engineering & Management.",
-    "I've spent the last two years inside early-stage startups, doing product discovery, GTM and growth. Alongside that, I build the things I think about: analytics products, AI agents, computer-vision tools. For me, understanding users and shipping software are the same job.",
-    "When I'm not buried in books or code, I'm sketching, painting, writing or performing rap. I like blending creativity with tech."
+    "I'm a fourth-year dual-degree student at IIT Kharagpur, pursuing a B.Tech in Manufacturing Science & Engineering and an M.Tech in Industrial Engineering & Management.",
+    "I've spent years learning how things work, and an unreasonable amount of time wondering how they could work better.",
+    "Over the last two years, I've had the chance to work with a bunch of early-stage startups, take up **6+\u00a0internships across Product Management and Founder's Office roles**, and participate in **7+\u00a0hackathons and case competitions**. It's been a fun mix of figuring out what people actually need, exploring product ideas, working on GTM and growth, and occasionally wondering why something that seemed so simple on paper is suddenly so complicated.",
+    "At the same time, I've been spending a lot of time exploring **AI/ML, data science, computer vision, GenAI, and agentic AI**. I enjoy getting my hands dirty with code, experimenting with models, understanding what's happening under the hood, and building useful applications.",
+    "I've also co-organised the **10th edition of TEDxIITKharagpur**. I like being involved in the whole journey, from asking *\"What if we built this?\"* to actually figuring out how to make it work.",
+    "When I'm not buried in books or code, I'm sketching, painting, and writing. I like blending creativity with tech.",
+    "I'm still figuring things out and learning as I go."
   ],
-  quote: "Engineering taught me systems. Startups taught me people. Arts taught me truth.",
-  traits: [
-    { icon: "bolt", t: "Ships fast", s: "Prototype first, polish later" },
-    { icon: "chart", t: "Data over opinions", s: "Every claim has a number" },
-    { icon: "brush", t: "Art × tech", s: "Painter, rapper, writer" }
+  stats: [
+    { n: "06+", t: "Internships", s: "Product & Founder's Office" },
+    { n: "07+", t: "Competitions", s: "Case comps & product challenges" },
+    { n: "05+", t: "Projects", s: "AI, ML & engineering" },
+    { n: "05+", t: "Product teardowns", s: "Breaking down products to understand them" },
   ],
-  education: "B.Tech (Hons.) Manufacturing Science & Engg + M.Tech Industrial Engg & Management · IIT Kharagpur · 2023 – 2028"
+  closing: "Not a genius, billionaire, or philanthropist. Just a guy who likes building things."
 };
 
 /* ---------------- PROJECTS ----------------
@@ -39,7 +42,7 @@ const PROJECTS = [
     id: "campusfest",
     featured: true,
     title: "CampusFest Growth OS",
-    kind: "Growth analytics product · Risa Labs APM assignment",
+    kind: "Growth analytics product",
     when: "Nov 2026",
     headline: "Where did the fest lose its crowd?",
     blurb:
@@ -71,7 +74,7 @@ const PROJECTS = [
   {
     id: "forgeflow",
     featured: true,
-    title: "ForgeFlow — Factory Layout Studio",
+    title: "ForgeFlow: Factory Layout Studio",
     kind: "Computer vision + optimisation",
     when: "Nov 2026",
     headline: "A floor plan in, a better factory out",
@@ -156,7 +159,7 @@ const pages = (id, n) => Array.from({ length: n }, (_, i) => `assets/teardowns/$
 const TEARDOWNS = [
   {
     id: "tria",
-    title: "Tria — Web3 wallet",
+    title: "Tria: Web3 wallet",
     kind: "Web3 · crypto wallet & payments",
     when: "Oct 2025",
     blurb:
@@ -166,7 +169,7 @@ const TEARDOWNS = [
       { v: "Too seamless to trust", l: "Users doubt steps they can't see" },
       { v: "Show, don't hide", l: "Target: +40% first-transaction completion" }
     ],
-    covers: ["Market sizing", "Competitor benchmark", "UX audit", "Feature design", "Impact metrics"],
+    tags: ["Market sizing", "Competitor benchmark", "UX audit", "Feature design", "Impact metrics"],
     images: pages("tria", 5),
     links: [
       { label: "LinkedIn post", href: "https://lnkd.in/p/dCnKaNYA" },
@@ -206,7 +209,7 @@ const TEARDOWNS = [
       { v: "Fear before the PIN", l: "Recipient anxiety scored 24/25" },
       { v: "Remove fear, add users", l: "Target: +35% elderly MAU in 12 months" }
     ],
-    covers: ["User persona", "Journey mapping", "Prioritisation", "Solution design", "Metrics & rollout"],
+    tags: ["User persona", "Journey mapping", "Prioritisation", "Solution design", "Metrics & rollout"],
     images: pages("phonepe", 7),
     links: [{ label: "LinkedIn post", href: "https://lnkd.in/p/djeTe-Hy" }],
     study: {
@@ -240,7 +243,7 @@ const TEARDOWNS = [
       { v: "Generic pitches get ignored", l: "~2% response rate today" },
       { v: "Personal, at scale", l: "Target: replies from 2% to 12%" }
     ],
-    covers: ["User persona", "Pain points", "Multi-agent LLM", "Business impact", "Prototype"],
+    tags: ["User persona", "Pain points", "Multi-agent LLM", "Business impact", "Prototype"],
     images: pages("pulsevibe", 1),
     links: [
       { label: "Try the prototype", href: "https://pulsevibe-genai-pilot.lovable.app" },
@@ -253,7 +256,7 @@ const TEARDOWNS = [
         "Arjun Mehta, 28, an enterprise account executive at a SaaS company. He sends 50+ targeted messages a day, mostly from the LinkedIn mobile app between meetings, and needs warm ways into target accounts fast.",
       "What I'd build": [
         "Pulse Synthesis: a multi-agent LLM reads the prospect's last 30 posts, comments, articles and press mentions to find what they care about right now.",
-        "Interactive Angles: three ways in — Challenging (make them think), Empathetic (speak to their pain) or Collaborative (find the overlap). The rep picks the energy.",
+        "Interactive Angles: three ways in. Challenging (make them think), Empathetic (speak to their pain) or Collaborative (find the overlap). The rep picks the energy.",
         "1-Tap Draft: a message that mirrors the prospect's tone and vocabulary, with toggles for length and style."
       ],
       "Why LinkedIn should care":
@@ -274,7 +277,7 @@ const TEARDOWNS = [
       { v: "Bigger baskets", l: "Target: +18% average order value" },
       { v: "Fewer drop-offs", l: "Target: −31% cart abandonment" }
     ],
-    covers: ["GPT-4o", "RAG", "NLP", "Conversational UX"],
+    tags: ["GPT-4o", "RAG", "NLP", "Conversational UX"],
     images: pages("zomato", 2),
     links: [
       { label: "Try the prototype", href: "https://lnkd.in/dqi2SDbt" },
@@ -307,7 +310,7 @@ const TEARDOWNS = [
       { v: "Revenue in free fall", l: "Revenue dropped over 30%" },
       { v: "Subtraction wins", l: "Sold, shut and cut its way to profit" }
     ],
-    covers: ["Strategy", "Prioritisation", "Fintech regulation", "Platform architecture", "Unit economics"],
+    tags: ["Strategy", "Prioritisation", "Fintech regulation", "Platform architecture", "Unit economics"],
     images: pages("paytm", 13),
     links: [{ label: "LinkedIn post", href: "https://lnkd.in/p/dw7t3AN7" }],
     study: {
@@ -338,18 +341,19 @@ const INTERNSHIPS = [
     role: "Product Management Intern",
     when: "Jun – Aug 2026",
     points: [
-      "Led product discovery across 15+ competitors and 100+ feature workflows, identifying learning-outcome gaps by segment.",
-      "Prioritised an 8-feature MVP roadmap from market research and user-behaviour analysis.",
-      "Built market-sizing, revenue and growth models to support roadmap and business decisions."
+      "Led product discovery by analysing 15+ competitors and 100+ feature workflows, identifying learning-outcome gaps across various segments.",
+      "Prioritised an 8-feature MVP roadmap through market research, user behaviour analysis and product opportunity assessment.",
+      "Developed market sizing, revenue and growth models to support product strategy, roadmap planning and long-term business decisions."
     ]
   },
   {
     org: "Uniquirk",
-    role: "Community Manager",
+    role: "Founder's Office Intern",
     when: "Dec 2025 – Jan 2026",
     points: [
-      "Ran LinkedIn for 2 US-based startup founders: 15+ founder-led posts, 10K+ impressions.",
-      "Refined the content strategy from engagement data, lifting monthly interactions by 30%."
+      "Spearheaded LinkedIn strategy for 2 US startup founders, creating engaging content to grow their personal brand and reach.",
+      "Crafted 15+ founder-led posts generating 10K+ impressions through consistent thought leadership content.",
+      "Evaluated engagement trends and optimised the content strategy, increasing profile interactions and engagement by 30%."
     ]
   },
   {
@@ -357,9 +361,9 @@ const INTERNSHIPS = [
     role: "Founder's Office Intern",
     when: "Jun – Sep 2025",
     points: [
-      "Shaped and executed the GTM strategy with the founding team, reaching 200+ active users in 2 months.",
-      "Led community growth campaigns: +140% month-over-month adoption, validating early product-market fit.",
-      "Evaluated premium features and user behaviour, contributing to a 30% retention rate."
+      "Collaborated with the founding team to formulate and execute the GTM strategy, acquiring 200+ active users in 2 months.",
+      "Led community growth campaigns, driving a 140% month-over-month increase in user adoption and validating early product-market fit.",
+      "Evaluated premium browser offerings and user behaviour to identify feature opportunities, contributing to an overall 30% user retention rate."
     ]
   },
   {
@@ -367,8 +371,9 @@ const INTERNSHIPS = [
     role: "Product Development Intern",
     when: "Jul – Aug 2025",
     points: [
-      "Worked with senior leadership on product strategy.",
-      "Benchmarked competitor features, identified gaps and recommended enhancements for growth and UX."
+      "Worked with senior leadership, supporting product strategy, roadmap planning and feature prioritisation.",
+      "Analysed 8+ competitors, benchmarked 20+ features and identified key market gaps to improve product positioning and user experience.",
+      "Recommended 3 strategic feature enhancements, using market analysis and user insight, to improve customer retention."
     ]
   },
   {
@@ -376,19 +381,19 @@ const INTERNSHIPS = [
     role: "Product & Growth Intern",
     when: "Apr – Jul 2025",
     points: [
-      "+35% engagement through UX research, an onboarding redesign and 3+ features built from 100+ user insights.",
-      "10+ LinkedIn pieces (25K+ impressions); hosted 3 webinars and mentored 400+ students, driving +20% week-over-week sign-ups."
+      "Authored and published 10+ high-engagement LinkedIn content pieces, generating 25K+ impressions and boosting brand visibility.",
+      "Hosted 3 live webinars and mentored 400+ students, increasing user sign-ups by 20% week-over-week through community engagement.",
+      "Increased engagement by 35% through UX research, an onboarding redesign and co-developing 3+ features based on 100+ user insights."
     ]
   },
   {
     org: "Heltar",
-    role: "Business Growth Intern",
+    role: "Business Development Intern",
     when: "Dec 2024 – Jan 2025",
     points: [
-      "Documented 6+ WhatsApp-automation use cases that fed the product roadmap and B2B targeting.",
-      "Built chatbot flows and WhatsApp Forms integrations through APIs (Postman, cURL) for 3+ client demos.",
-      "Co-managed a client project end to end with a co-intern, delivering a tailored engagement solution on time.",
-      "Wrote 2 blogs for Heltar's website, supporting SEO and organic reach."
+      "Researched and documented 6+ WhatsApp automation use cases across industries, aiding the product roadmap and supporting B2B outreach.",
+      "Designed and implemented customised chatbot workflows integrating WhatsApp Forms via API, enabling live client demos.",
+      "Co-managed an end-to-end client project and authored 2 SEO-rich blogs, enhancing product adoption, organic outreach and discoverability."
     ]
   },
   {
@@ -416,49 +421,42 @@ const EXPERIENCES = [
     org: "TEDxIITKharagpur",
     role: "Coordinator · Co-organiser · Sponsorship & Finance Head",
     when: "2024 – present",
-    headline: "Putting ideas on the TEDx stage",
     text: "Co-organised the 10th edition end to end: sponsorships, speaker curation, logistics and design. As Sponsorship & Finance Head I brought in AIGF, Nippon India and Cavin's (₹4L+) and worked with 7+ speakers."
   },
   {
     org: "Student Welfare Group, IIT Kharagpur",
     role: "Mentor",
     when: "Aug 2025 – Jul 2026",
-    headline: "A first friend for freshers",
     text: "Mentored first-year students through their transition to IIT Kharagpur, helping them settle into academics, hall life and campus."
   },
   {
     org: "Institute Wellness Group",
     role: "Student Member",
     when: "2024 – 25",
-    headline: "Wellness at campus scale",
     text: "Planned and ran 10+ campus-wide events on a ₹124K budget, reaching 5,000+ students. These included KHAT, a letter-writing drive with 2,000+ letters, and Dinner With Chefs across 21 halls. One of our reels crossed 13K views."
   },
   {
     org: "LBS Hall of Residence",
     role: "Secretary, Social & Cultural",
     when: "Jan – Jun 2024",
-    headline: "Running culture in Asia's largest hall",
     text: "Led the hall's social and cultural calendar for 1,800+ residents, organising intra-hall events with 1,000+ participants."
   },
   {
     org: "Think India IIT KGP",
     role: "Core Team Member",
     when: "2024 – 25",
-    headline: "Taking engineering beyond campus",
     text: "Led 8+ national and community events, took engineering outreach to rural schools for 100+ students, and organised a self-defence workshop for 100+ women."
   },
   {
     org: "Maharashtra Mandal",
     role: "Head of Content & Social Media",
     when: "2025 – 26",
-    headline: "Giving the Mandal its voice",
     text: "Grew from Associate Member to SubHead to Head of Content & Social Media, and now leads the society's content and social presence."
   },
   {
     org: "The Rap Society, IIT Kharagpur",
     role: "Member",
     when: "Oct 2023 – Jan 2025",
-    headline: "Rapping about hostel life",
     text: "Wrote and performed my first rap, about hostel life, at open mics across campus, and competed in Rapmania at Spring Fest 2024, one of Asia's largest college cultural festivals."
   }
 ];
@@ -468,15 +466,16 @@ const slides = (id, n) => Array.from({ length: n }, (_, i) => `assets/competitio
 const COMPETITIONS = [
   {
     rank: "Gold",
-    title: "Amorist — D2C strategy",
-    org: "GC Business Strategy Case, IIT Kharagpur",
+    title: "Amorist: D2C strategy",
+    comp: "General Championship Case Study",
+    team: "IIT Kharagpur",
     text: "A 3-year roadmap projecting 3× revenue and breakeven in 1.8 years. Repricing raised contribution margin to 43.5% and LTV:CAC to 1.7×.",
     tier: 1,
     id: "amorist",
     kind: "GC Business Strategy Case · D2C fragrance",
     blurb:
       "Amorist is an Indian D2C brand selling affordable luxury fragrances. It was growing on discounts and losing money on every new customer. Our plan: turn a promo-driven brand into one people choose for identity, and make the unit economics work.",
-    covers: ["Market sizing", "Segmentation", "Pricing", "Unit economics", "Channel strategy", "3-year plan"],
+    tags: ["Market sizing", "Segmentation", "Pricing", "Unit economics", "Channel strategy", "3-year plan"],
     images: slides("amorist", 11),
     study: {
       "The problem": [
@@ -501,14 +500,15 @@ const COMPETITIONS = [
   {
     id: "trace",
     rank: "Case competition",
-    title: "TRACE — AI that investigates KPIs",
-    org: "Accenture Innovation Challenge 2026 · Team TRACE",
+    title: "TRACE: AI that investigates KPIs",
+    comp: "Accenture Innovation Challenge",
+    team: "2026 · Team TRACE",
     kind: "Accenture Innovation Challenge 2026",
     when: "Aug 2026",
     text: "Dashboards show what changed; finding why takes days. TRACE is an AI investigation layer that turns a KPI drop into a tested, evidence-backed explanation and a next action.",
     blurb:
       "Trusted Root-cause Analysis & Contextual Explainability. Dashboards tell you WHAT changed; TRACE works out WHY, with evidence, confidence and a recommended next step. Built with Mobashshir and Eisa Shaiju.",
-    covers: ["Root-cause analysis", "Hybrid RAG", "Hypothesis testing", "Decision intelligence", "B2B SaaS"],
+    tags: ["Root-cause analysis", "Hybrid RAG", "Hypothesis testing", "Decision intelligence", "B2B SaaS"],
     images: slides("trace", 5),
     tier: 2,
     study: {
@@ -533,13 +533,14 @@ const COMPETITIONS = [
     id: "pulserad",
     rank: "Case competition",
     title: "PulseRad SafeQueue",
-    org: "GE HealthCare case competition · Team SynerPheonix",
+    comp: "GE HealthCare Case Competition",
+    team: "Team SynerPheonix",
     kind: "GE HealthCare case competition",
     when: "Aug 2026",
     text: "Radiologists are the attention bottleneck. SafeQueue checks whether an AI alert is reliable enough before it is allowed to reorder the radiology worklist.",
     blurb:
       "From AI alerts to safe prioritisation. The problem isn't more images; it's knowing which one deserves attention first. SafeQueue adds a reliability gate between AI findings and the radiologist's worklist.",
-    covers: ["Healthcare AI", "Human-in-the-loop", "Reliability gate", "AWS HealthImaging"],
+    tags: ["Healthcare AI", "Human-in-the-loop", "Reliability gate", "AWS HealthImaging"],
     images: slides("pulserad", 3),
     tier: 2,
     study: {
@@ -561,13 +562,14 @@ const COMPETITIONS = [
     id: "raamcare",
     rank: "Case competition",
     title: "RaamCare 2–4",
-    org: "Raam Group case competition · Track 2",
+    comp: "Raam Group Case Competition",
+    team: "Track 2",
     kind: "Raam Group case competition · auto retail",
     when: "Dec 2026",
     text: "Mass-market car owners leave authorised service once the warranty ends: 88% come back in Year 1, only 40% in Year 2. A Year 2–4 retention programme built on value, convenience and trust.",
     blurb:
       "Cutting service drop-off in Year 2. Raam Group sells and services cars across brands and cities, but customers drift to local garages once the warranty ends. RaamCare 2–4 makes authorised service harder to leave, without competing purely on price.",
-    covers: ["Retention", "Root-cause analysis", "Membership design", "Pilot design", "Auto retail"],
+    tags: ["Retention", "Root-cause analysis", "Membership design", "Pilot design", "Auto retail"],
     images: slides("raamcare", 5),
     tier: 2,
     study: {
@@ -593,14 +595,15 @@ const COMPETITIONS = [
   {
     rank: "Hackathon build",
     title: "Smart Crop Advisory System",
-    org: "Smart India Hackathon 2025 · AI + IoT",
+    comp: "Smart India Hackathon",
+    team: "2025 · AI + IoT",
     text: "TinyML and EfficientNetB3 pest detection (96% accuracy) combined with a live weather and soil-health advisory pipeline, delivered on a multilingual cloud platform for farmers.",
     tier: 2,
     id: "smartcrop",
     kind: "Smart India Hackathon 2025 · Team SynerPheonix",
     blurb:
       "AgroTech is a voice-first AI crop companion for small and marginal farmers: personalised advice on crops, pests, weather and markets, in their language, even without reliable internet.",
-    covers: ["TinyML", "EfficientNetB3", "NLP", "Voice UX", "Offline-first", "AgriTech"],
+    tags: ["TinyML", "EfficientNetB3", "NLP", "Voice UX", "Offline-first", "AgriTech"],
     images: slides("smartcrop", 5),
     study: {
       "The problem":
@@ -620,14 +623,15 @@ const COMPETITIONS = [
   {
     rank: "Case study",
     title: "MagentaCard",
-    org: "GC Product Management",
+    comp: "General Championship Product Management",
+    team: "IIT Kharagpur",
     text: "Growth for a telecom-backed card product: pre-filled onboarding, frictionless KYC (target 60–70% activation), and AutoPay and loyalty for retention.",
     tier: 3,
     id: "magentacard",
     kind: "GC Product Management · Deutsche Telekom fintech",
     blurb:
       "MagentaCard is Deutsche Telekom's payment card in Germany. People didn't discover it at the right moment, didn't form a habit, and saw it as \"just for telecom bills\". We redesigned how it is acquired, activated and kept in use, starting from moments when users are already paying.",
-    covers: ["Market sizing", "Acquisition funnel", "Retention", "Trust & privacy", "Metrics", "GTM"],
+    tags: ["Market sizing", "Acquisition funnel", "Retention", "Trust & privacy", "Metrics", "GTM"],
     images: slides("magentacard", 9),
     study: {
       "The context":
@@ -652,14 +656,15 @@ const COMPETITIONS = [
   {
     rank: "Case study",
     title: "Fitpass",
-    org: "Open IIT Product Management",
+    comp: "Open IIT Product Management",
+    team: "Team A66",
     text: "Benchmarked India's digital-fitness market, defined MAU, churn, NPS and CLV, and proposed an AI roadmap with AR scanning and wearable integrations.",
     tier: 3,
     id: "fitpass",
     kind: "Open IIT Product Management · Team A66",
     blurb:
       "Fitpass is India's largest fitness membership service. We looked at how to increase retention, integrate technology better and build community, through personalisation, gamification and an AI fitness coach.",
-    covers: ["Market research", "User personas", "Competitor analysis", "GTM", "KPIs"],
+    tags: ["Market research", "User personas", "Competitor analysis", "GTM", "KPIs"],
     images: slides("fitpass", 10),
     study: {
       "The context":
@@ -678,13 +683,14 @@ const COMPETITIONS = [
   {
     id: "qpocabs",
     rank: "Case study",
-    title: "QPo Cabs — ride-hailing in Chennai",
-    org: "Open IIT Case Study · Team C71",
+    title: "QPo Cabs: Ride-hailing in Chennai",
+    comp: "Open IIT Case Study",
+    team: "Team C71",
     kind: "Open IIT Case Study · mobility",
     text: "A market-entry strategy for an affordable, safety-first ride-hailing start-up in Chennai: hotel partnerships, women drivers through NGOs, ML demand forecasting and transparent fares.",
     blurb:
       "QPo Cabs is an affordable, safety-first ride-hailing start-up competing with Ola, Uber and Rapido. We built its strategy to grow in Chennai, where autos are everywhere but fares and availability are unpredictable.",
-    covers: ["Market sizing", "SWOT", "User personas", "Demand forecasting", "GTM", "KPIs"],
+    tags: ["Market sizing", "SWOT", "User personas", "Demand forecasting", "GTM", "KPIs"],
     images: slides("qpocabs", 8),
     tier: 3,
     study: {
@@ -706,12 +712,13 @@ const COMPETITIONS = [
     id: "inhaler",
     rank: "Case study",
     title: "Smart Inhaler",
-    org: "Product design case · IIT Kharagpur",
+    comp: "Product Design Case",
+    team: "IIT Kharagpur",
     kind: "Product design · health hardware",
     text: "Up to 80% of asthma patients use their inhaler wrong. A ₹1,272 IoT add-on that corrects angle and timing in real time, watches air quality and sends an SOS in emergencies.",
     blurb:
       "262 million people have asthma, and about 80% of them misuse their inhalers. We designed a low-cost smart inhaler that guides every dose, warns about triggers and calls for help when it matters.",
-    covers: ["Problem research", "Competitor analysis", "IoT / ESP32", "Costing", "Healthcare"],
+    tags: ["Problem research", "Competitor analysis", "IoT / ESP32", "Costing", "Healthcare"],
     images: slides("inhaler", 12),
     tier: 3,
     study: {
@@ -740,34 +747,35 @@ const SKILLS = [
   { group: "Tools", icon: "tool", items: ["Figma", "Jira", "Notion", "Power BI", "Excel", "Git", "Hugging Face", "Claude Code", "SolidWorks", "ANSYS"] }
 ];
 
-const CERTS = [
-  "AI Product Management",
-  "GenAI",
-  "Deep Learning Specialisation (Andrew Ng)",
-  "HelloPM Summer of Product",
-  "Google Student Upskilling Programme",
-  "Inventory Analytics with Advanced SQL"
+const COURSEWORK = [
+  "Programming and Data Structures (Theory + Lab)",
+  "Artificial Intelligence (AI61005)",
+  "Embedded Machine Learning",
+  "Stanford CS229: Machine Learning (MOOC)",
+  "Stanford CS230: Deep Learning (MOOC)",
+  "Stanford CME295: Transformers & LLMs (MOOC)",
+  "Probability and Statistics",
+  "Linear Algebra",
+  "Advanced Calculus",
+  "Numerical Analysis",
+  "Complex Analysis",
+  "Operations Research",
+  "Design of Machine Elements",
+  "Computer Integrated Manufacturing",
+  "Entrepreneurship Essentials",
+  "Science and Humanism"
 ];
 
-/* ---------------- BEYOND WORK ---------------- */
+/* ---------------- ARTICLES ---------------- */
 const WRITING = [
+  { platform: "Medium", title: "The Product That Didn't Want to Be a Dating App", blurb: "How YouTube became YouTube by dropping its original idea and watching what people actually uploaded.", href: "https://medium.com/@mulaniaadil/the-product-that-didnt-want-to-be-a-dating-app-1f91672bb761" },
+  { platform: "Medium", title: "How Tesla Broke the Other Cars First", blurb: "Not a car story, but a positioning one: how Tesla changed what luxury was supposed to mean.", href: "https://medium.com/@mulaniaadil/how-tesla-broke-the-other-cars-first-b9586a365284" },
   { platform: "Medium", title: "The Most Underrated Idea in Product Thinking", blurb: "The gap between building something useful and building something people come back to without thinking.", href: "https://medium.com/@mulaniaadil/the-most-underrated-idea-in-product-thinking-b098197108a1" },
   { platform: "Medium", title: "How to Catch Time Again", blurb: "Forty-five childhood photos, a cousin with VCR tapes, and what we lose when we stop recording.", href: "https://medium.com/@mulaniaadil/how-to-catch-time-again-aa7fd7c8a5ff" },
-  { platform: "Medium", title: "A friend of mine told me they were struggling", blurb: "On not knowing what to say, and learning to show up anyway.", href: "https://medium.com/@mulaniaadil/a-friend-of-mine-told-me-they-were-struggling-9b7367f6db4e" },
   { platform: "Medium", title: "More on Medium", blurb: "Everything I've written, in one place.", href: "https://medium.com/@mulaniaadil" }
   // TODO: add LinkedIn posts here, e.g.
   // { platform: "LinkedIn", title: "...", blurb: "...", href: "https://..." },
 ];
-
-const ART = {
-  handle: "@stellaaaartt",
-  href: "https://www.instagram.com/stellaaaartt/",
-  note: "Sketching and painting are how I think without words. 7+ works exhibited at the ACFA exhibition, IIT Kharagpur.",
-  // TODO: drop images into assets/art/ and list them here
-  images: [
-    // { src: "assets/art/1.jpg", alt: "Charcoal portrait" },
-  ]
-};
 
 /* ---------------- SOCIALS ---------------- */
 const SOCIALS = [
