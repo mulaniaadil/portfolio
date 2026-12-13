@@ -68,6 +68,45 @@ const PROJECTS = [
     }
   },
   {
+    id: "smartcrop",
+    featured: true,
+    title: "AgroTech: Voice-First AI Crop Companion",
+    kind: "Smart India Hackathon 2025 · AgriTech",
+    when: "Aug – Sep 2025",
+    headline: "Can a farmer get expert advice in their own language?",
+    blurb: "A voice-first farming assistant that grew out of our Smart India Hackathon idea. AgroTech brings together a fertilizer and soil-health calculator, crop advisory, AI plant-disease detection, mandi prices and a voice chatbot, all in English, Hindi and Punjabi.",
+    tags: ["React", "TypeScript", "FastAPI", "Gemini", "LangChain", "ChromaDB", "Vision Transformer"],
+    images: Array.from({ length: 5 }, (_, i) => `assets/competitions/smartcrop/0${i + 1}.webp`),
+    links: [
+      { label: "Live demo", href: "https://smartagrotechai.lovable.app/" },
+      { label: "GitHub", href: "https://github.com/mulaniaadil/Agro-Tech" }
+    ],
+    study: {
+      "The problem": "Small and marginal farmers, 86% of India's farmers, rely on outdated practices and unverified advice from shopkeepers. Guidance isn't specific to their soil, alerts arrive late, digital literacy is low, and middlemen exploit price information gaps.",
+      "The working app": [
+        "Fertilizer and soil health: exact kg of DAP, urea and MOP for the farmer's field, a pH verdict and a split-dose schedule.",
+        "Crop advisory: the 3 best crops for the season, each with a 0 to 100 suitability score and the reasons behind it.",
+        "Plant disease and pest detection: a local Vision Transformer names the disease (and says \"Uncertain\" instead of guessing), then Gemini checks the leaf and pest photos and returns a structured report.",
+        "AgriBot: chat by typing, speaking or sending a leaf photo, and hear the answer spoken back.",
+        "Live mandi prices and trends, and every screen in English, Hindi and Punjabi."
+      ],
+      "Design principle": "The math decides, the LLM explains. Fertilizer doses and crop scores come from deterministic, tested code; Gemini only turns those numbers into friendly advice in the farmer's language and is told never to change them. A wrong dose costs farmers money and harms the soil.",
+      "How it works": [
+        "React and TypeScript frontend with a FastAPI backend; RAG over a fertilizer dataset with Gemini embeddings and ChromaDB, with an offline fallback.",
+        "Browser audio is converted to 16 kHz WAV on the device so speech recognition works in every browser.",
+        "Without an API key, the calculators and the offline disease model still work. 31 backend tests cover the maths and every AI code path."
+      ],
+      "At the hackathon": [
+        "Personalised advice on crops, sowing, irrigation and fertiliser based on soil, weather and farm history.",
+        "Pest detection on the device using TinyML, so it works without cloud or internet.",
+        "Proactive weather warnings, and live mandi prices to help farmers decide where and when to sell.",
+        "A voice-first, offline-first interface in regional languages, with SMS/IVR fallbacks."
+      ],
+      "The pest model": "An EfficientNetB3 base trained in two phases: first a new classification head on frozen layers, then fine-tuning the whole network at a low learning rate with early stopping. The model reached 96% accuracy on pest images.",
+      "Expected impact": "Based on ICT studies: a 12–20% yield uplift, about 10% lower input costs through better fertiliser use, and 5–15% higher income from smarter mandi choices. It aligns with Digital Agri Mission, PM-KISAN and the Soil Health Card scheme."
+    }
+  },
+  {
     id: "ainews",
     featured: true,
     title: "AI News Aggregator",
@@ -660,34 +699,6 @@ const COMPETITIONS = [
       ],
       "Expected impact":
         "Targets: Year-2 retention from 40% to 60%, ₹1.17–1.33 Cr of annual service revenue recovered (a derived estimate), +10–15 points in CSAT/NPS, and 20–30% more service visits per vehicle."
-    }
-  },
-  {
-    rank: "Hackathon build",
-    title: "Smart Crop Advisory System",
-    comp: "Smart India Hackathon",
-    team: "2025 · AI + IoT",
-    text: "TinyML and EfficientNetB3 pest detection (96% accuracy) combined with a live weather and soil-health advisory pipeline, delivered on a multilingual cloud platform for farmers.",
-    tier: 2,
-    id: "smartcrop",
-    kind: "Smart India Hackathon 2025 · Team SynerPheonix",
-    blurb:
-      "AgroTech is a voice-first AI crop companion for small and marginal farmers: personalised advice on crops, pests, weather and markets, in their language, even without reliable internet.",
-    tags: ["TinyML", "EfficientNetB3", "NLP", "Voice UX", "Offline-first", "AgriTech"],
-    images: slides("smartcrop", 5),
-    study: {
-      "The problem":
-        "Small and marginal farmers, 86% of India's farmers, rely on outdated practices and unverified advice from shopkeepers. Guidance isn't specific to their soil, alerts arrive late, digital literacy is low, and middlemen exploit price information gaps.",
-      "What we built": [
-        "Personalised advice on crops, sowing, irrigation and fertiliser based on soil, weather and farm history.",
-        "Pest detection on the device using TinyML, so it works without cloud or internet.",
-        "Proactive weather warnings, and live mandi prices to help farmers decide where and when to sell.",
-        "A voice-first, offline-first interface in regional languages, with SMS/IVR fallbacks."
-      ],
-      "The model":
-        "An EfficientNetB3 base trained in two phases: first a new classification head on frozen layers, then fine-tuning the whole network at a low learning rate with early stopping. The model reached 96% accuracy on pest images.",
-      "Expected impact":
-        "Based on ICT studies: a 12–20% yield uplift, about 10% lower input costs through better fertiliser use, and 5–15% higher income from smarter mandi choices. It aligns with Digital Agri Mission, PM-KISAN and the Soil Health Card scheme."
     }
   },
   {
