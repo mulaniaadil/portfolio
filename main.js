@@ -330,6 +330,21 @@
     onScroll();
   }
 
+  /* ---------------- PHONE MENU ---------------- */
+  (() => {
+    const nav = $("#nav"), btn = $("#burger");
+    const toggle = (open) => {
+      nav.classList.toggle("open", open);
+      document.body.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    btn.addEventListener("click", () => toggle(!nav.classList.contains("open")));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) toggle(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { toggle(false); btn.focus(); } });
+    matchMedia("(min-width: 861px)").addEventListener("change", (e) => { if (e.matches) toggle(false); });
+  })();
+
   /* ---------------- CONSTELLATION SKY ---------------- */
   (() => {
     const c = $("#sky"), ctx = c.getContext("2d");
@@ -363,7 +378,8 @@
       }
       if (!reduced) requestAnimationFrame(frame);
     }
-    addEventListener("resize", size);
+    // phones fire resize when the address bar hides; only rebuild the stars when the width really changes
+    addEventListener("resize", () => { if (innerWidth !== W || innerHeight > H) size(); });
     addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
     document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
     size(); frame();

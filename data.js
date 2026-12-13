@@ -39,6 +39,65 @@ const ABOUT = {
    study: {...}    -> adds a "Read case study" pop-up            */
 const PROJECTS = [
   {
+    id: "voicedash",
+    featured: true,
+    title: "AI Voice Agent Dashboard",
+    kind: "Client dashboard for a voice AI agent",
+    when: "Dec 2026",
+    headline: "What did the AI say on that call?",
+    blurb: "A clean, real-time dashboard where clients of a Retell AI voice agent can see live calls, call history, recordings, transcripts and analytics in one place, instead of getting a spreadsheet.",
+    tags: ["Next.js", "TypeScript", "Supabase", "Retell AI", "Tailwind", "Recharts"],
+    links: [
+      { label: "Live demo", href: "https://aivoice-agent-dashboard.vercel.app/demo" },
+      { label: "GitHub", href: "https://github.com/mulaniaadil/AI-voice-agent-Dashboard" }
+    ],
+    study: {
+      "Problem": "Businesses that run an AI voice agent usually get call results as a spreadsheet. It's hard to see what's happening right now, listen back to a call, or spot patterns across the week.",
+      "What I built": [
+        "A dashboard with live call activity, ongoing calls with running timers, paginated call history, and a page for every call with its transcript, recording, analysis and metadata.",
+        "Real-time updates: Retell sends call events to a Supabase Edge Function, which saves them in Postgres, and the dashboard updates instantly through Supabase Realtime.",
+        "Bring your own key: any signed-in visitor can paste their own Retell API key, pick one of their agents and see their own calls. The key is encrypted in a cookie in their browser and never stored on the server.",
+        "A demo mode with realistic sample calls for an AI receptionist at a dental clinic. Calls are generated from the clock, so new calls start, end and get analysed while you watch."
+      ],
+      "How it works": [
+        "One data layer with three backends (Supabase, the Retell API and demo data), so every page works in every mode.",
+        "Postgres with row-level security, a stats view and Realtime; the webhook handles events that arrive twice or out of order.",
+        "Signed session cookies and an encrypted API key cookie, built only on Web Crypto."
+      ],
+      "Outcome": "Live on Vercel, with a shareable demo link that opens straight into the dashboard without logging in."
+    }
+  },
+  {
+    id: "ainews",
+    featured: true,
+    title: "AI News Aggregator",
+    kind: "LLM-powered daily news digest",
+    when: "Dec 2026",
+    headline: "What happened in AI today, in one email?",
+    blurb: "A pipeline that collects AI news from seven sources, summarises each story with Gemini, merges duplicates, ranks them against my interests and learns from my 👍 / 👎 feedback, then emails me a short daily digest.",
+    tags: ["Python", "Gemini", "PostgreSQL", "Streamlit", "Docker", "GitHub Actions"],
+    links: [
+      { label: "GitHub", href: "https://github.com/mulaniaadil/AI-news-Aggregator" }
+    ],
+    study: {
+      "Problem": "Keeping up with AI means checking company blogs, research papers, Hacker News and YouTube every day. Most of it repeats, and most of it isn't relevant to me.",
+      "What I built": [
+        "Scrapers for seven sources: OpenAI, Anthropic, Google DeepMind, Hugging Face, arXiv, Hacker News (AI stories with 100+ points) and YouTube transcripts.",
+        "A Digest Agent that turns every article, paper or video into a short title and a 2 to 3 sentence summary using Gemini.",
+        "De-duplication with Gemini embeddings, so a story covered in five places appears once, marked as also covered by the others.",
+        "A Curator Agent that scores every story from 0 to 10 against my interests and my past likes and dislikes.",
+        "An Email Agent that writes a personal intro and sends the top stories as an HTML email, with 👍 / 👎 links on every story that feed the next day's ranking.",
+        "A Streamlit dashboard to browse, filter, search and rate past stories."
+      ],
+      "How it works": [
+        "Every Gemini answer is checked against a Pydantic schema, so the pipeline never parses free-form text.",
+        "Retries with backoff and a fallback model when the API is busy; items are keyed by source, so nothing is processed twice.",
+        "Runs every day in the cloud on GitHub Actions, with PostgreSQL storing stories and feedback."
+      ],
+      "Outcome": "One short, ranked email a day instead of checking a dozen sites, and it gets more relevant the more I rate."
+    }
+  },
+  {
     id: "campusfest",
     featured: true,
     title: "CampusFest Growth OS",
@@ -99,6 +158,17 @@ const PROJECTS = [
       "Honest limits":
         "Trained on computer-generated plans and not yet tested on real factory drawings. Only one machine of each type per plan. The 1 m clearance is not a full fire-code check."
     }
+  },
+  {
+    id: "voicestudio",
+    title: "Voice Agent Studio",
+    kind: "Real-time, emotion-aware voice assistant",
+    when: "Dec 2026",
+    blurb: "A voice assistant you can talk to live. It transcribes speech with Deepgram, picks up the user's mood from what they say, replies with a Groq LLM and speaks back through Murf, changing its voice to match the mood. It also runs in a LiveKit real-time room.",
+    tags: ["Python", "FastAPI", "Deepgram", "Groq", "Murf TTS", "LiveKit"],
+    links: [
+      { label: "GitHub", href: "https://github.com/mulaniaadil/AI-voice-assistant" }
+    ]
   },
   {
     id: "inventory",
